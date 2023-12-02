@@ -1,5 +1,5 @@
 # Day 1: Trebuchet?!
-Python, 218 bytes (Tim K.)
+Python, 221 bytes (Tim K.)
 ```py
 import re
 c=open("input.txt").read()
