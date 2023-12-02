@@ -14,14 +14,14 @@ perl -lne '@w=qw(one two three four five six seven eight nine);@h{@w}=1..9;@n=/(
 ```
 # Day 2: Cube Conundrum
 ## Part 1
-Python, 133 bytes (Tim K.)
+Python, 121 bytes (Tim K.)
 ```py
 import re
-print(sum((sum(ord(c)%3+12<int(i)for i,c in re.findall("(\d+) (.)",l))<1)*j for j,l in enumerate(open("i").readlines(),1)))
+print(sum((sum(ord(c)%3+12<int(i)for i,c in re.findall("(\d+) (.)",l))<1)*j for j,l in enumerate(open("i"),1)))
 ```
 ## Part 2
-Python, 119 bytes (Tim K.)
+Python, 107 bytes (Tim K.)
 ```py
 import re,math
-print(sum(math.prod(max(map(int,re.findall("(\d+) "+c,l)))for c in"rgb")for l in open("i").readlines()))
+print(sum(math.prod(max(map(int,re.findall("(\d+) "+c,l)))for c in"rgb")for l in open("i")))
 ```
