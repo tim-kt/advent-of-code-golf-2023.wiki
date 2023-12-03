@@ -28,13 +28,13 @@ print(sum(math.prod(max(map(int,re.findall("(\d+) "+c,l)))for c in"rgb")for l in
 
 # Day 3: Gear Ratios
 ## Part 1
-Python, 281 bytes (Tim K.)
+Python, 278 bytes (Tim K.)
 ```py
 import re
 f=open("i").read().split()
 l=len(f[0])
 f="".join(f)
 t=0
-for m in re.finditer("\d+",f):s=m.start();i=s//l;j=s%l;k=m.end()%l or l;a=max(j-1,0);b=min(k,l-1);p=i*l-l;q=i*l+l;c=f[p+a:p+b+1]*(i>0)+f[q+a:q+b+1]+f[i*l+a]*(j>0)+f[i*l+b]*(k<l);t+=int(m[0])*(c!=len(c)*".")
+for m in re.finditer("\d+",f):i,j=divmod(m.start(),l);k=m.end()%l or l;a=max(j-1,0);b=min(k,l-1);r=i*l;p=r-l;q=r+l;c=f[p+a:p+b+1]*(i>0)+f[q+a:q+b+1]+f[r+a]*(j>0)+f[r+b]*(k<l);t+=int(m[0])*(c!=len(c)*".")
 print(t)
 ```
