@@ -55,3 +55,18 @@ m=[1]*l
 for i in range(l):m[i+1:i+p[i]]=[x+m[i] for x in m[i+1:i+p[i]]]
 print(sum(m))
 ```
+
+# Day 5: If You Give A Seed A Fertilizer
+## Part 1
+Python, 130 bytes (Tim K.)
+```py
+import math,re
+print(math.prod(sum(i*(t-i)>d for i in range(t))for t,d in zip(*[map(int,re.findall("\d+",l))for l in open("i")])))
+```
+
+## Part 2
+Python, 91 bytes (Tim K.)
+```py
+t,d=[int("".join(x.split()[1:]))for x in open("i")]
+print(sum(i*(t-i)>d for i in range(t)))
+```
