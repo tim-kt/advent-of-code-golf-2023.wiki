@@ -70,3 +70,17 @@ Python, 91 bytes (Tim K.)
 t,d=[int("".join(x.split()[1:]))for x in open("i")]
 print(sum(i*(t-i)>d for i in range(t)))
 ```
+# Day 7: Camel Cards
+## Part 1
+Python, 265 bytes (Tim K.)
+```py
+g=lambda x:(n:=sorted([x.split()[0].count(c)for c in"AKQJT98765432"]),10*n[-1]+n[-2])[1]
+print(sum(i*int(l.split()[1])for i,l in enumerate(sorted(sorted(open("i"),key=lambda x:int(x.split()[0].translate(dict(zip(map(ord,"AKQJT"),map(ord,"EDCBA")))),16)),key=g),1)))
+```
+## Part 2
+Python, 299 bytes (Tim K.)
+```py
+s="AKQT98765432"
+g=lambda x:max((n:=sorted([x.replace("J",c).split()[0].count(d)for d in s]),10*n[-1]+n[-2])[1]for c in s)
+print(sum(i*int(l.split()[1])for i,l in enumerate(sorted(sorted(open("i"),key=lambda x:int(x.split()[0].translate(dict(zip(map(ord,"AKQTJ"),map(ord,"DCBA1")))),16)),key=g),1)))
+```
