@@ -84,3 +84,20 @@ s="AKQT98765432"
 g=lambda x:max((n:=sorted([x.replace("J",c).split()[0].count(d)for d in s]),10*n[-1]+n[-2])[1]for c in s)
 print(sum(i*int(l.split()[1])for i,l in enumerate(sorted(sorted(open("i"),key=lambda x:int(x.split()[0].translate(dict(zip(map(ord,"AKQTJ"),map(ord,"DCBA1")))),16)),key=g),1)))
 ```
+# Day 9: Mirage Maintenance
+## Part 1
+Python, 128 bytes (Tim K.)
+```py
+t=0
+f=[list(map(int,l.split()))for l in open("i")]
+for s in f:t+=s[-1];f+=[[b-a for a,b in zip(s,s[1:])]]*(set(s)!={0})
+print(t)
+```
+## Part 2
+Python, 128 bytes (Tim K.)
+```py
+t=0
+f=[list(map(int,l.split()))for l in open("i")]
+for s in f:t+=s[0];f+=[[a-b for a,b in zip(s,s[1:])]]*(set(s)!={0})
+print(t)
+```
